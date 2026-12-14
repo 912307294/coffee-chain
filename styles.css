@@ -1,0 +1,242 @@
+:root {
+  --bg: #FAF8F5;
+  --card: #FFFFFF;
+  --ink: #2B2622;
+  --muted: #7A7268;
+  --line: #E5DFD8;
+  --coffee: #7A4A2B;
+  --coffee-dark: #5A3520;
+  --green: #0F6E56;
+  --amber: #BA7517;
+  --red: #A32D2D;
+  --soft: #F3EEE8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "微软雅黑", "PingFang SC", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a { color: var(--green); text-decoration: none; word-break: break-all; }
+a:hover { text-decoration: underline; }
+
+.topbar {
+  background: var(--coffee-dark);
+  color: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.topbar .brand { font-size: 17px; font-weight: 600; padding: 14px 0; letter-spacing: .5px; }
+.topbar .brand span { color: #D9B48F; font-weight: 400; font-size: 12px; margin-left: 10px; }
+.topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar nav button {
+  background: none; border: none; color: #E3D5C7; font-size: 13.5px;
+  padding: 16px 14px; cursor: pointer; border-bottom: 2px solid transparent;
+  font-family: inherit;
+}
+.topbar nav button:hover { color: #fff; }
+.topbar nav button.active { color: #fff; border-bottom-color: #D9B48F; font-weight: 600; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 22px 24px 60px; }
+
+.pagehead { margin-bottom: 20px; }
+.pagehead h1 { font-size: 22px; font-weight: 600; margin-bottom: 6px; }
+.pagehead p { color: var(--muted); font-size: 13px; }
+
+.notice {
+  background: #FBF6EA; border: 1px solid #E8DCC0; border-left: 3px solid var(--amber);
+  padding: 12px 16px; border-radius: 6px; font-size: 13px; color: #6B5A3E; margin-bottom: 20px;
+}
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+}
+.stat .k { font-size: 12px; color: var(--muted); }
+.stat .v { font-size: 24px; font-weight: 600; color: var(--coffee); margin: 4px 0; }
+.stat .sub { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+.toolbar input[type=text], .toolbar select {
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px;
+  font-size: 13px; font-family: inherit; background: #fff; color: var(--ink);
+}
+.toolbar input[type=text] { flex: 1; min-width: 200px; }
+.toolbar input:focus, .toolbar select:focus { outline: 2px solid #C9BBA8; }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+  padding: 18px 20px; margin-bottom: 16px;
+}
+.card h3 { font-size: 15px; margin-bottom: 12px; font-weight: 600; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--soft); font-weight: 600; font-size: 12.5px; white-space: nowrap; }
+tbody tr:hover { background: #FBF9F6; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+
+.tag {
+  display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 4px;
+  font-weight: 600; line-height: 1.7; white-space: nowrap;
+}
+.tag.A { background: #E1F5EE; color: #085041; }
+.tag.B { background: #FAEEDA; color: #854F0B; }
+.tag.C { background: #FCEBEB; color: #A32D2D; }
+.tag.type { background: var(--soft); color: var(--coffee); font-weight: 400; }
+.tag.grade { background: #EFE9E1; color: #6B5A45; font-weight: 400; }
+
+.clickable { cursor: pointer; }
+.clickable:hover { color: var(--coffee); }
+
+.chain { display: flex; align-items: stretch; gap: 0; flex-wrap: wrap; margin: 8px 0; }
+.chain .node {
+  background: var(--soft); border: 1px solid var(--line); border-radius: 8px;
+  padding: 10px 14px; font-size: 12.5px; min-width: 130px;
+}
+.chain .node .lbl { font-size: 11px; color: var(--muted); display: block; }
+.chain .node .nm { font-weight: 600; }
+.chain .arrow { align-self: center; padding: 0 8px; color: var(--muted); }
+
+.timeline { position: relative; padding-left: 22px; }
+.timeline::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.tl-item { position: relative; margin-bottom: 18px; }
+.tl-item::before {
+  content: ""; position: absolute; left: -21px; top: 7px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--coffee); border: 2px solid var(--bg);
+}
+.tl-date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-title { font-weight: 600; margin: 2px 0; }
+.tl-body { font-size: 13px; color: #4A443D; }
+.tl-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+
+.detail-list { font-size: 13px; }
+.detail-list dt { color: var(--muted); font-size: 12px; margin-top: 10px; }
+.detail-list dd { margin-left: 0; }
+
+.empty { padding: 40px; text-align: center; color: var(--muted); }
+.count { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+.footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+
+.src-list li { margin-bottom: 10px; font-size: 13px; }
+.src-list .used { color: var(--muted); font-size: 12px; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin: 8px 0 18px; }
+.legend div { display: flex; align-items: center; gap: 6px; }
+
+/* ===================== 移动端适配 ===================== */
+@media (max-width: 720px) {
+  /* 顶栏：品牌一行、导航横向滑动，避免 6 个按钮换行堆高 */
+  /* nowrap 必须显式声明：column + wrap 会让不可换行的导航按钮组参与容器宽度计算，
+     把整个页面撑到按钮总宽（约 408px），窄屏手机上产生横向滚动 */
+  .topbar { padding: 0 14px; gap: 0; flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .topbar .brand { padding: 11px 0 7px; font-size: 15px; }
+  .topbar .brand span { font-size: 11px; margin-left: 8px; }
+  .topbar nav {
+    flex-wrap: nowrap; gap: 0; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding: 0 6px;
+  }
+  .topbar nav::-webkit-scrollbar { display: none; }
+  .topbar nav button { padding: 9px 12px 11px; font-size: 13px; white-space: nowrap; flex: 0 0 auto; }
+
+  .wrap { padding: 16px 14px 48px; }
+  .pagehead { margin-bottom: 16px; }
+  .pagehead h1 { font-size: 20px; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { padding: 12px 13px; }
+  .stat .v { font-size: 20px; }
+  .stat .k, .stat .sub { font-size: 11px; }
+
+  .card { padding: 14px; }
+  .card h3 { font-size: 14.5px; }
+  .notice { padding: 11px 13px; font-size: 12.5px; }
+
+  /* 工具栏：输入框独占一行，下拉框平分 */
+  .toolbar { gap: 8px; }
+  .toolbar input[type=text] { flex: 1 1 100%; min-width: 0; width: 100%; }
+  .toolbar select { flex: 1 1 0; min-width: 0; }
+  .toolbar label { flex: 1 1 100%; }
+  .count { margin-left: 0; width: 100%; }
+  /* iOS Safari 对字号 <16px 的输入控件会在聚焦时自动放大页面，且不缩回 */
+  .toolbar input[type=text], .toolbar select { font-size: 16px; padding: 10px 12px; }
+
+  /* 链路图改为竖向，箭头转向下 */
+  .chain { flex-direction: column; align-items: stretch; margin: 10px 0; }
+  .chain .node { min-width: 0; width: 100%; padding: 9px 12px; }
+  .chain .arrow { align-self: center; transform: rotate(90deg); padding: 3px 0; font-size: 12px; }
+
+  /* 表头不再吸顶：手机顶栏高度可变，sticky 会与内容错位 */
+  th { position: static; white-space: normal; }
+  table { font-size: 12px; }
+  th, td { padding: 8px 6px; word-break: break-word; }
+  table:not(.card-table) { table-layout: fixed; }
+  td.num { white-space: normal; }
+
+  /* 豆子库：宽表转卡片，每格「标签在上、值在下」 */
+  .cardwrap { border: none; background: none; overflow: visible; }
+  .card-table thead { display: none; }
+  .card-table, .card-table tbody, .card-table tr { display: block; width: 100%; }
+  .card-table tr {
+    border: 1px solid var(--line); border-radius: 9px; background: var(--card);
+    margin-bottom: 10px; padding: 4px 12px;
+  }
+  .card-table td {
+    display: block; width: 100%; border: none; border-bottom: 1px dashed var(--line);
+    padding: 7px 0; white-space: normal;
+  }
+  .card-table td:last-child { border-bottom: none; }
+  .card-table td::before {
+    content: attr(data-label); display: block; color: var(--muted);
+    font-size: 11px; margin-bottom: 2px;
+  }
+  .card-table tr.empty, .card-table td.empty { padding: 20px; text-align: center; }
+  .card-table td.empty::before { display: none; }
+
+  .grid2 { grid-template-columns: 1fr; }
+  .legend { gap: 8px 14px; }
+  .detail-list dt { margin-top: 8px; }
+  .tl-item { margin-bottom: 16px; }
+  .src-list li { word-break: break-word; }
+  .footer { line-height: 1.8; }
+}
+
+/* 极窄屏（≤380px）统计卡改单列，避免数字折行 */
+@media (max-width: 380px) {
+  .stats { grid-template-columns: 1fr; }
+  .topbar nav button { padding-left: 9px; padding-right: 9px; font-size: 12.5px; }
+}
+
+/* ===================== 触摸设备交互 ===================== */
+/* 触摸屏上 :hover 会在点击后「粘住」，点过的卡片一直高亮，这里显式关掉 */
+@media (hover: none) {
+  tbody tr:hover { background: transparent; }
+  .clickable:hover { color: inherit; }
+  a:hover { text-decoration: none; }
+  .topbar nav button:hover { color: #E3D5C7; }
+
+  /* 点击反馈：手指按下时有明确视觉回应，不然不知道点没点上 */
+  .clickable:active { background: var(--soft); }
+  .card-table tr.clickable:active { background: #F5EFE7; }
+  .topbar nav button:active { background: rgba(255, 255, 255, .12); color: #fff; }
+  .toolbar select:active, .toolbar input[type=text]:active { background: #FAF7F3; }
+}
+
+/* 去掉移动浏览器默认的灰色点击高亮块，改用上面的 :active */
+.clickable, .topbar nav button, .toolbar select { -webkit-tap-highlight-color: transparent; }
